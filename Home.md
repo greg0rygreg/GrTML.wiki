@@ -117,4 +117,13 @@ var SuperCoolImage := load(MyFolder.path_join("assets/img.png"))
 # code
 ```
 
-TODO finish this i'm on a time constrain
+### `Mod. ...Print(what: String)`
+Used for informing the user if he has console on (or if he checks the godot logs in the game's appdata folder)
+
+Example:
+```gdscript
+# code
+
+InfoPrint("Information")
+InfoPrint("Information")
+InfoPrint("Information")
