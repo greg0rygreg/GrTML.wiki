@@ -79,6 +79,9 @@ Modloader.mod_loaded.connect(func(mod: Mod): DebugPrint.bind("%s has loaded" % m
 ### `Mod.Manifest`
 As you saw before, it's the metadata of your mod
 
+> [!IMPORTANT]
+> You should ONLY make your manifest in `manifest.json`, sibling file of `main.gd`
+
 Format (as of GTML 0.3.1):
 ```json
 {
