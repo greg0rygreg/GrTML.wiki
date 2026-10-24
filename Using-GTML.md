@@ -1,8 +1,8 @@
-# ...as a mod user
+# As a mod user
 1. Drag and drop mods to the game's mods folder (located inside the game's appdata folder by default)
 2. done
 
-# ...as a modder
+# As a modder
 1. Make a folder in the game's mods folder (located inside the game's appdata folder by default)
 2. Create a `manifest.json` and a `main.gd` file
 3. Inside `manifest.json`, you can use this template:
@@ -61,7 +61,7 @@ and edit to your liking
 
 5. done
 
-# ...as a developer
+# As a developer
 1. Drag and drop `modloader.gd` and `mod.gd` to your game's folder
 2. Set `modloader.gd` as a singleton and set the name to `Modloader`
 3. done
