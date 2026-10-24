@@ -11,7 +11,7 @@
   "name": "Mod Name Here",
   "author": "Author Name(s) Here",
   "codename": "ModNameHere-AuthorNamesHere",
-  "version": "0.0.0",
+  "version": [0,0,0],
   "description": "Mod Description Here. List what you can do with it"
 }
 ```
@@ -32,25 +32,25 @@ func _ready() -> void:
 	asset = load(MyFolder.path_join("asset.png"))
 
 	# setting something from the current scene to that asset
-	Root.current_scene.get_node("Sprite2D").texture = asset
+	get_tree().current_scene.get_node("Sprite2D").texture = asset
 
 	# loading someone else's library until per-mod dependecies are added to GTML
 	await Modloader.all_done
 	for mod: Mod in Modloader.loadedmods:
-		if mod.Manifest["codename"] == "SomeoneElse-SuperCoolLib":
+		if mod.Manifest.codename == "SomeoneElse-SuperCoolLib":
 			someoneelseslib = mod
 			break
 	# OPTIONAl: if you can't find the lib, don't load further
 	if someoneelseslib == null:
-		ErrorPrint("SomeoneElse-SuperCoolLib not found; queued for deletion")
+		Logging.write("SomeoneElse-SuperCoolLib not found; queued for deletion", Manifest, Logging.Levels.ERROR)
 		queue_free()
 		return
 
 	# using that library
-	someoneelseslib.cool_function(41, 123, "abc")
+	someoneelseslib.cool_function(123, "abc", Vector2.ZERO)
 
 	# connecting to scene changes
-	get_tree().scene_changed.connect(InfoPrint.bind("Scene changed to %s" % Root.current_scene.name))
+	get_tree().scene_changed.connect(Logging.write.bind("Scene changed to %s" % Root.current_scene.name, Manifest, Logging.Levels.DEBUG))
 
 # remember, a Mod is a Node, so anything you can do with a Node, you can do with a Mod : )
 ```
