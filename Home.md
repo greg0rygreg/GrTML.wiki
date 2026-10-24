@@ -125,5 +125,9 @@ Example:
 # code
 
 InfoPrint("Information")
-InfoPrint("Information")
-InfoPrint("Information")
+ErrorPrint("Error")
+WarnPrint("Warning")
+DebugPrint("Debug info (nothing stops you from using it)")
+
+# code
+```
