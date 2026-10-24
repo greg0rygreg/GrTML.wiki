@@ -13,7 +13,7 @@ Example:
 # code
 
 if Modloader.MODS_DIR != "user://mods":
-  ErrorPrint("MODS_DIR is not what i expected; queued for deletion")
+  ErrorPrint("MODS_DIR is not what was expected; queued for deletion")
   queue_free()
   return
 
@@ -47,3 +47,71 @@ for mod: Mod in Modloader.loadedmods:
 
 # code
 ```
+
+### `Modloader.all_done`
+Emitted when all mods in `Modloader.MODS_DIR` are done loading
+
+Example:
+```gdscript
+# code
+
+Modloader.all_done.connect(DebugPrint.bind("All mods are done loading"))
+
+# code
+```
+
+### `Modloader.mod_loaded(mod: Mod)`
+Emitted when a mod in `Modloader.MODS_DIR` is done loading
+
+>[!WARNING]
+> You can only connect to this signal if your mod has loaded before any other, so it's good practice to use `Modloader.all_done` instead
+
+Example:
+```gdscript
+# code
+
+Modloader.mod_loaded.connect(func(mod: Mod): DebugPrint.bind("%s has loaded" % mod.Manifest.codename))
+
+# code
+```
+
+## `Mod` API
+### `Mod.Manifest`
+As you saw before, it's the metadata of your mod
+
+Format (as of GTML 0.3.1):
+```json
+{
+  "name": "Mod Name Here",
+  "author": "Author Name(s) Here",
+  "codename": "ModNameHere-AuthorNamesHere",
+  "semver": [0,0,0],
+  "description": "Mod Description Here. List what you can do with it"
+}
+```
+
+### `Mod.Root`
+Initialized on `_ready` using `@onready`, it's the same as `get_tree().root`
+
+Example:
+```gdscript
+# code
+
+Root.current_scene.get_node("Sprite2D").texture = MyTextureAsset
+
+# code
+```
+
+### `Mod.MyFolder`
+Used for getting assets from your mod's folder
+
+Example:
+```gdscript
+# code
+
+var SuperCoolImage := load(MyFolder.path_join("assets/img.png"))
+
+# code
+```
+
+TODO finish this i'm on a time constrain
