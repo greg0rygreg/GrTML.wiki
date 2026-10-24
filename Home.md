@@ -13,22 +13,24 @@ Example:
 # code
 
 if Modloader.MODS_DIR != "user://mods":
-  ErrorPrint("MODS_DIR is not what was expected; queued for deletion")
+  Logging.write("MODS_DIR is not what was expected; queued for deletion", Manifest, Logging.Levels.ERROR)
   queue_free()
   return
 
 # code
 ```
 
-### `Modloader.VERSION`
+### `Modloader.Manifest.semver`
 If you ever need to know if your mod is compatible with the game's GTML implementation
+
+Also read: [`Mod.Manifest`](#modmanifest)
 
 Example:
 ```gdscript
 # code
 
-if Modloader.VERSION < [0,3,1]:
-  WarnPrint("Modloader version is lower than expected; brace yourself for incompatibility")
+if Modloader.Manifest.semver < [0,4,0]:
+  Logging.write("Modloader version is lower than expected! Expected version: 0.4.0", Manifest, Logging.Levels.ERROR)
 
 # code
 ```
@@ -55,7 +57,7 @@ Example:
 ```gdscript
 # code
 
-Modloader.all_done.connect(DebugPrint.bind("All mods are done loading"))
+Modloader.all_done.connect(Logging.write.bind("All mods are done loading", Manifest, Logging.Levels.DEBUG))
 
 # code
 ```
@@ -70,19 +72,34 @@ Example:
 ```gdscript
 # code
 
-Modloader.mod_loaded.connect(func(mod: Mod): DebugPrint.bind("%s has loaded" % mod.Manifest.codename))
+Modloader.mod_loaded.connect(func(mod: Mod): Logging.write.bind("%s has loaded" % mod.Manifest.codename, Manifest, Logging.Levels.DEBUG))
+
+# code
+```
+
+### `Modloader.Logging`
+Used for logging stuff to the console and `godot.log`
+
+Example:
+```gdscript
+# code
+
+Modloader.Logging.write("Information", Manifest) # Modloader.Logging.Level.INFO
+Modloader.Logging.write("Debug info", Manifest, Modloader.Logging.Levels.DEBUG)
+Modloader.Logging.write("Warning", Manifest, Modloader.Logging.Levels.WARNING)
+Modloader.Logging.write("Error", Manifest, Modloader.Logging.Levels.ERROR)
 
 # code
 ```
 
 ## `Mod` API
 ### `Mod.Manifest`
-As you saw before, it's the metadata of your mod
+The necessary information about your mod that GTML (and other mods) reads
 
 > [!IMPORTANT]
-> You should ONLY make your manifest in `manifest.json`, sibling file of `main.gd`
+> You should ONLY make your manifest in `manifest.json` as sibling file of `main.gd`
 
-Format (as of GTML 0.3.1):
+Format (as of GTML 0.4.0):
 ```json
 {
   "name": "Mod Name Here",
@@ -94,13 +111,13 @@ Format (as of GTML 0.3.1):
 ```
 
 ### `Mod.Root`
-Initialized on `_ready` using `@onready`, it's the same as `get_tree().root`
+It's the same as `get_tree().root`
 
 Example:
 ```gdscript
 # code
 
-Root.current_scene.get_node("Sprite2D").texture = MyTextureAsset
+print(Root.get_children())
 
 # code
 ```
@@ -117,17 +134,17 @@ var SuperCoolImage := load(MyFolder.path_join("assets/img.png"))
 # code
 ```
 
-### `Mod. ...Print(what: String)`
-Used for informing the user if he has console on (or if he checks the godot logs in the game's appdata folder)
+### `Mod.Logging`
+Same as [`Modloader.Logging`](#modloaderlogging)
 
-Example:
+Example (adapted):
 ```gdscript
 # code
 
-InfoPrint("Information")
-ErrorPrint("Error")
-WarnPrint("Warning")
-DebugPrint("Debug info (nothing stops you from using it)")
+Logging.write("Information", Manifest) # Logging.Level.INFO
+Logging.write("Debug info", Manifest, Logging.Levels.DEBUG)
+Logging.write("Warning", Manifest, Logging.Levels.WARNING)
+Logging.write("Error", Manifest, Logging.Levels.ERROR)
 
 # code
 ```
