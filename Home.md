@@ -131,3 +131,10 @@ DebugPrint("Debug info (nothing stops you from using it)")
 
 # code
 ```
+
+## The Caveats™
+GTML isn't as intricate as Godot Mod Loader
+
+If you want something more powerful for your use cases, use Godot Mod Loader
+
+If you want something simple to use, use G.T. Greg Modloader
