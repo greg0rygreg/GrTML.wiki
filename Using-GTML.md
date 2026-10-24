@@ -11,7 +11,7 @@
   "name": "Mod Name Here",
   "author": "Author Name(s) Here",
   "codename": "ModNameHere-AuthorNamesHere",
-  "version": [0,0,0],
+  "semver": [0,0,0],
   "description": "Mod Description Here. List what you can do with it"
 }
 ```
