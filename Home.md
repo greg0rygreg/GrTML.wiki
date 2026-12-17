@@ -77,6 +77,21 @@ Modloader.mod_loaded.connect(func(mod: Mod): Logging.write.bind("%s has loaded a
 # code
 ```
 
+### `Modloader.mod_unloaded(mod: Mod)`
+Emitted when a mod in `Modloader.loadedmods` has been unloaded by the modloader
+
+>[!WARNING]
+> This is only used when the modloader detects conflicts, rendering it unusable as `Modloader.loadedmods` becomes readonly once it's done loading every mod
+
+Example:
+```gdscript
+# code
+
+Modloader.mod_unloaded.connect(func(mod: Mod): Logging.write.bind("%s has unloaded, possible conflict detected beforehand?" % mod.Manifest.codename, manifest, Logging.Levels.DEBUG))
+
+# code
+```
+
 ### `Modloader.Logging`
 Used for logging stuff to the console and `godot.log`
 
