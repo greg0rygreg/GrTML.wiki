@@ -9,10 +9,11 @@
 ```json
 {
   "name": "Mod Name Here",
-  "author": "Author Name(s) Here",
-  "codename": "ModNameHere-AuthorNamesHere",
+  "author": "Team or Author Name Here",
+  "codename": "TeamOrAuthorNameHere-ModNameHere",
   "semver": [0,0,0],
-  "description": "Mod Description Here. List what you can do with it"
+  "description": "Mod Description Here. List what you can do with it",
+  "conflicts": []
 }
 ```
 and edit to your liking
@@ -20,7 +21,7 @@ and edit to your liking
 >[!NOTE]
 > It doesn't really matter what you shove in the keys as values, just go crazy all you want
 
-4. Inside `main.gd`, you can use this template:
+4. Be original! Here's a short mod that can guide you through the coding process:
 ```gdscript
 extends Mod
 
@@ -29,7 +30,7 @@ var someoneelseslib: Mod
 
 func _ready() -> void:
 	# loading an asset from within the mod's folder
-	asset = load(MyFolder.path_join("asset.png"))
+	asset = load(mod_folder.path_join("asset.png"))
 
 	# setting something from the current scene to that asset
 	get_tree().current_scene.get_node("Sprite2D").texture = asset
@@ -37,12 +38,12 @@ func _ready() -> void:
 	# loading someone else's library until per-mod dependecies are added to GTML
 	await Modloader.all_done
 	for mod: Mod in Modloader.loadedmods:
-		if mod.Manifest.codename == "SomeoneElse-SuperCoolLib":
+		if mod.manifest.codename == "SomeoneElse-SuperCoolLib":
 			someoneelseslib = mod
 			break
 	# OPTIONAl: if you can't find the lib, don't load further
 	if someoneelseslib == null:
-		Logging.write("SomeoneElse-SuperCoolLib not found; queued for deletion", Manifest, Logging.Levels.ERROR)
+		Logging.write("SomeoneElse-SuperCoolLib not found; queued for deletion", manifest, Logging.Levels.ERROR)
 		queue_free()
 		return
 
@@ -50,7 +51,7 @@ func _ready() -> void:
 	someoneelseslib.cool_function(123, "abc", Vector2.ZERO)
 
 	# connecting to scene changes
-	get_tree().scene_changed.connect(Logging.write.bind("Scene changed to %s" % Root.current_scene.name, Manifest, Logging.Levels.DEBUG))
+	get_tree().scene_changed.connect(Logging.write.bind("Scene changed to %s" % Root.current_scene.name, manifest, Logging.Levels.DEBUG))
 
 # remember, a Mod is a Node, so anything you can do with a Node, you can do with a Mod : )
 ```
@@ -61,7 +62,15 @@ and edit to your liking
 
 5. done
 
-# As a developer
-1. Drag and drop `modloader.gd` and `mod.gd` to your game's folder
-2. Set `modloader.gd` as a singleton and set the name to `Modloader`
-3. done
+# As a gamedev
+## Github
+1. Clone this repo
+2. Drag and drop `addons` into your project (reload if necessary)
+3. Enable the addon
+4. done
+
+## Godot Asset Store
+1. Search for GTML in the Godot Asset Store
+2. Install the addon
+3. Enable the addon
+4. done
