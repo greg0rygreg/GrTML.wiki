@@ -13,7 +13,10 @@
   "codename": "TeamOrAuthorNameHere-ModNameHere",
   "semver": [0,0,0],
   "description": "Mod Description Here. List what you can do with it",
-  "conflicts": []
+  "conflicts": [
+    "AnotherAuthor-AnotherMod",
+    "AnotherAuthor-AnotherMod2"
+  ]
 }
 ```
 and edit to your liking
@@ -23,10 +26,10 @@ and edit to your liking
 
 4. Be original! Here's a short mod that can guide you through the coding process:
 ```gdscript
-extends Mod
+extends GrTM
 
 var asset: ImageTexture
-var someoneelseslib: Mod
+var someoneelseslib: GrTM
 
 func _ready() -> void:
 	# loading an asset from within the mod's folder
@@ -35,9 +38,9 @@ func _ready() -> void:
 	# setting something from the current scene to that asset
 	get_tree().current_scene.get_node("Sprite2D").texture = asset
 
-	# loading someone else's library until per-mod dependecies are added to GTML
-	await Modloader.all_done
-	for mod: Mod in Modloader.loadedmods:
+	# loading someone else's library until per-mod dependecies are added to GrTML
+	await GrTML.all_done
+	for mod: Mod in GrTML.loadedmods:
 		if mod.manifest.codename == "SomeoneElse-SuperCoolLib":
 			someoneelseslib = mod
 			break
@@ -53,7 +56,7 @@ func _ready() -> void:
 	# connecting to scene changes
 	get_tree().scene_changed.connect(Logging.write.bind("Scene changed to %s" % Root.current_scene.name, manifest, Logging.Levels.DEBUG))
 
-# remember, a Mod is a Node, so anything you can do with a Node, you can do with a Mod : )
+# remember, a GrTM class is ALWAYS a Node, so anything you can do with a Node, you can do with a GrTM class : )
 ```
 and edit to your liking
 
@@ -74,3 +77,7 @@ and edit to your liking
 2. Install the addon
 3. Enable the addon
 4. done
+
+# Not actually using it, just disabling mods without making a seperate folder
+1. Run the game with these parameters: `-- --no-mods`
+2. done
