@@ -29,8 +29,8 @@ Example:
 ```gdscript
 # code
 
-if GrTML.manifest.semver < [0,4,0]:
-  Logging.write("Modloader version is lower than expected! Expected version: 0.4.0", manifest, Logging.Levels.ERROR)
+if GrTML.manifest.semver < [0,6,0]:
+  Logging.write("Modloader version is lower than expected! Expected version: 0.6.0", manifest, Logging.Levels.ERROR)
 
 # code
 ```
